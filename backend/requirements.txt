@@ -1,0 +1,44 @@
+# ──────────────────────────────────────────────
+# Football Analytics System — requirements.txt
+# ──────────────────────────────────────────────
+# NOTE: PyTorch is NOT required.
+# Detection runs via ONNX Runtime (CPU or CUDA) — no torch dependency.
+# ultralytics is only needed ONCE for the one-time .pt → .onnx export.
+# After yolov8s.onnx exists in the backend dir, ultralytics can be removed.
+
+# ── Core CV + Detection ──
+# YOLOv8 ONNX export helper (one-time use — can be uninstalled after export)
+ultralytics>=8.2.0          # only needed for .pt → .onnx export
+
+# ONNX inference (replaces PyTorch for runtime inference — much lighter)
+onnxruntime>=1.18.0         # CPU inference; no torch needed
+# For GPU inference instead use:
+#   onnxruntime-gpu>=1.18.0
+
+opencv-python>=4.9.0        # Video I/O + image processing
+
+# ── Tracking ──
+supervision>=0.21.0         # ByteTracker wrapper (roboflow/supervision)
+
+# ── Math + Signal processing ──
+numpy>=1.26.0
+scipy>=1.13.0               # Savitzky-Golay smoothing for trajectories
+
+# ── API ──
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9     # required for file uploads in FastAPI
+
+# ── Visualization (optional extras) ──
+Pillow>=10.3.0
+
+# ──────────────────────────────────────────────
+# Install command:
+#   pip install -r requirements.txt
+#
+# One-time ONNX export (run from backend/):
+#   python -c "from ultralytics import YOLO; YOLO('yolov8s.pt').export(format='onnx', imgsz=640)"
+#
+# After export, yolov8s.onnx will be in the backend dir.
+# The detection.py will use it automatically on next server start.
+# ──────────────────────────────────────────────

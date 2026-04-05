@@ -1,0 +1,11 @@
+backend/.venv/
+backend/uploads/
+backend/outputs/
+backend/__pycache__/
+*.pyc
+backend/node_modules/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+backend/.venv/
+backend/venv/
